@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Security Alert</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080808;color:#fff;font-family:Arial,sans-serif}
+body{min-height:100svh;display:grid;place-items:center;padding:18px}
+main{width:min(100%,460px);min-height:min(760px,94svh);display:flex;flex-direction:column;justify-content:center;gap:20px;text-align:center;padding:26px 20px;border:1px solid #651515;border-radius:20px;background:radial-gradient(ellipse at top,#351010 0%,#151010 42%,#090909 100%);box-shadow:0 0 35px #a0000038}
+.warning{font-size:52px;color:#ff3939}
+h1{font-size:clamp(27px,7vw,38px);line-height:1.1;color:#ff4141;margin:0}
+.sub{font-size:16px;line-height:1.5;color:#eee;margin:0}
+.timer{font-size:clamp(38px,11vw,54px);font-weight:800;letter-spacing:2px;color:#ff4242;font-variant-numeric:tabular-nums}
+.contact{display:block;color:#fff;text-decoration:none;background:#075e54;border-radius:12px;padding:14px;font-weight:700;line-height:1.5}
+.contact small{display:block;font-weight:400;font-size:12px}
+input{width:100%;padding:16px 12px;border:1px solid #777;border-radius:10px;background:#202020;color:#fff;text-align:center;font-size:20px;letter-spacing:5px}
+button{width:100%;padding:16px;border:0;border-radius:10px;background:#b51f1f;color:white;font-weight:800;font-size:17px}
+#message{min-height:24px;color:#ffd36a;font-size:14px}
+.note{font-size:11px;color:#999;line-height:1.4;margin:0}
+.reveal h1{color:#7ee49b}
+.reveal .warning{color:#7ee49b}
+</style>
+</head>
+<body>
+<main id="screen">
+  <div class="warning" aria-hidden="true">⚠</div>
+  <h1>YOUR DEVICE IS HACKED!</h1>
+  <p class="sub">SECURITY ALERT<br>Contact the administrator within the time shown.</p>
+  <div class="timer" id="timer">02:00:00</div>
+  <a class="contact" href="https://wa.me/971553254900?text=I%20need%20the%20screen%20unlock%20code" target="_blank" rel="noopener">
+    CONTACT ON WHATSAPP
+    <small>+971 55 325 4900</small>
+  </a>
+  <form id="unlockForm">
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" aria-label="Enter password">
+    <button type="submit" style="margin-top:12px">UNLOCK</button>
+  </form>
+  <div id="message" role="status"></div>
+  <p class="note">This is a browser-only visual simulation. It cannot lock your phone, block other apps, or access your data. You can always close this page or use your browser controls.</p>
+</main>
+<script>
+let seconds=7200;
+const timer=document.getElementById('timer');
+function updateTimer(){
+ const h=String(Math.floor(seconds/3600)).padStart(2,'0');
+ const m=String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+ const s=String(seconds%60).padStart(2,'0');
+ timer.textContent=`${h}:${m}:${s}`;
+ if(seconds>0) seconds--;
+}
+updateTimer(); setInterval(updateTimer,1000);
+document.getElementById('unlockForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const code=document.getElementById('code').value;
+ if(code==='00113300'){
+   const screen=document.getElementById('screen');
+   screen.classList.add('reveal');
+   screen.innerHTML='<div class="warning">✓</div><h1>JUST A PRANK!</h1><p class="sub">Your phone is safe. Nothing was hacked, locked, or accessed.</p>';
+ }else{
+   document.getElementById('message').textContent='Incorrect password. Please try again.';
+ }
+});
+</script>
+</body>
+</html>
